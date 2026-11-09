@@ -24,7 +24,7 @@
     "fieldname": "hotel_reservation",
     "label": "Reserva Kamra / PMS",
     "fieldtype": "Link",
-    "options": "Hotel Reservation",
+    "options": "Reservation",
     "insert_after": "hospitality_tab",
     "in_standard_filter": 1,
     "description": "Vínculo directo a la reserva en Kamra PMS"

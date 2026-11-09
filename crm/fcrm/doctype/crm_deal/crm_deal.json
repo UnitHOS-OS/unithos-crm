@@ -567,7 +567,7 @@
    "fieldtype": "Link",
    "in_standard_filter": 1,
    "label": "Reserva Kamra / PMS",
-   "options": "Hotel Reservation"
+   "options": "Reservation"
   },
   {
    "fieldname": "booking_id",
