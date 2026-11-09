@@ -291,6 +291,7 @@ doc_events = {
 		"on_update": [
 			"crm.fcrm.doctype.erpnext_crm_settings.erpnext_crm_settings.create_customer_in_erpnext",
 			"crm.automation.events.on_deal_update",
+			"crm.api.unithos.on_deal_stage_change",
 		],
 	},
 	"CRM Lead": {
@@ -497,3 +498,46 @@ standard_dropdown_items = [
 		"is_standard": 1,
 	},
 ]
+
+# Fixtures for UnitHOS OS Hospitality & PMS Integration
+fixtures = [
+	{
+		"doctype": "Custom Field",
+		"filters": [
+			[
+				"name",
+				"in",
+				[
+					"Contact-tax_id",
+					"CRM Deal-hospitality_tab",
+					"CRM Deal-hotel_reservation",
+					"CRM Deal-booking_id",
+					"CRM Deal-property",
+					"CRM Deal-column_break_hosp_1",
+					"CRM Deal-check_in",
+					"CRM Deal-check_out",
+					"CRM Deal-room_type",
+					"CRM Deal-guests_count",
+					"CRM Deal-tax_id",
+				],
+			]
+		],
+	},
+	{
+		"doctype": "CRM Deal Status",
+		"filters": [
+			[
+				"name",
+				"in",
+				[
+					"Aguardando Pagamento",
+					"Reserva Confirmada",
+					"Check-in",
+					"Check-out",
+					"Cancelada",
+				],
+			]
+		],
+	},
+]
+

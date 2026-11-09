@@ -138,6 +138,36 @@ def add_default_deal_statuses():
 			"probability": 0,
 			"position": 7,
 		},
+		"Aguardando Pagamento": {
+			"color": "yellow",
+			"type": "Ongoing",
+			"probability": 25,
+			"position": 10,
+		},
+		"Reserva Confirmada": {
+			"color": "green",
+			"type": "Won",
+			"probability": 100,
+			"position": 11,
+		},
+		"Check-in": {
+			"color": "cyan",
+			"type": "Ongoing",
+			"probability": 100,
+			"position": 12,
+		},
+		"Check-out": {
+			"color": "gray",
+			"type": "Won",
+			"probability": 100,
+			"position": 13,
+		},
+		"Cancelada": {
+			"color": "red",
+			"type": "Lost",
+			"probability": 0,
+			"position": 14,
+		},
 	}
 
 	for status in statuses:

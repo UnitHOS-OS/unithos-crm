@@ -81,7 +81,17 @@
   "status_change_log",
   "lost_details_tab",
   "lost_reason",
-  "lost_notes"
+  "lost_notes",
+  "hospitality_tab",
+  "hotel_reservation",
+  "booking_id",
+  "property",
+  "column_break_hosp_1",
+  "check_in",
+  "check_out",
+  "room_type",
+  "guests_count",
+  "tax_id"
  ],
  "fields": [
   {
@@ -515,6 +525,67 @@
    "fieldtype": "Data",
    "label": "Facebook",
    "no_copy": 1
+  },
+  {
+   "fieldname": "hospitality_tab",
+   "fieldtype": "Tab Break",
+   "label": "Reserva PMS"
+  },
+  {
+   "fieldname": "hotel_reservation",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Reserva Kamra / PMS",
+   "options": "Hotel Reservation"
+  },
+  {
+   "fieldname": "booking_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Booking ID (Beds24/OTA)"
+  },
+  {
+   "fieldname": "property",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Propiedad / Posada"
+  },
+  {
+   "fieldname": "column_break_hosp_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "hotel_reservation.check_in",
+   "fieldname": "check_in",
+   "fieldtype": "Date",
+   "in_standard_filter": 1,
+   "label": "Check-in"
+  },
+  {
+   "fetch_from": "hotel_reservation.check_out",
+   "fieldname": "check_out",
+   "fieldtype": "Date",
+   "in_standard_filter": 1,
+   "label": "Check-out"
+  },
+  {
+   "fetch_from": "hotel_reservation.room_type",
+   "fieldname": "room_type",
+   "fieldtype": "Data",
+   "label": "Habitación / Categoría"
+  },
+  {
+   "fetch_from": "hotel_reservation.guest_count",
+   "fieldname": "guests_count",
+   "fieldtype": "Int",
+   "label": "Cantidad de Huéspedes"
+  },
+  {
+   "fieldname": "tax_id",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "CPF / Documento Huésped"
   }
  ],
  "grid_page_length": 50,
