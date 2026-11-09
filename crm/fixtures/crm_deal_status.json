@@ -1,0 +1,47 @@
+[
+  {
+    "doctype": "CRM Deal Status",
+    "name": "Aguardando Pagamento",
+    "deal_status": "Aguardando Pagamento",
+    "type": "Ongoing",
+    "color": "yellow",
+    "probability": 25,
+    "position": 10
+  },
+  {
+    "doctype": "CRM Deal Status",
+    "name": "Reserva Confirmada",
+    "deal_status": "Reserva Confirmada",
+    "type": "Won",
+    "color": "green",
+    "probability": 100,
+    "position": 11
+  },
+  {
+    "doctype": "CRM Deal Status",
+    "name": "Check-in",
+    "deal_status": "Check-in",
+    "type": "Ongoing",
+    "color": "cyan",
+    "probability": 100,
+    "position": 12
+  },
+  {
+    "doctype": "CRM Deal Status",
+    "name": "Check-out",
+    "deal_status": "Check-out",
+    "type": "Won",
+    "color": "gray",
+    "probability": 100,
+    "position": 13
+  },
+  {
+    "doctype": "CRM Deal Status",
+    "name": "Cancelada",
+    "deal_status": "Cancelada",
+    "type": "Lost",
+    "color": "red",
+    "probability": 0,
+    "position": 14
+  }
+]
