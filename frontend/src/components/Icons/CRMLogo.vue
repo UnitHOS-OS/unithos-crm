@@ -1,7 +1,11 @@
 <template>
   <img
-    src="/assets/crm/images/logo.svg"
+    :src="logoUrl"
     alt="UnitHOS CRM"
     class="object-contain"
   />
 </template>
+
+<script setup>
+const logoUrl = '/assets/crm/images/logo.svg'
+</script>
