@@ -519,16 +519,6 @@ fixtures = [
 				"in",
 				[
 					"Contact-tax_id",
-					"CRM Deal-hospitality_tab",
-					"CRM Deal-hotel_reservation",
-					"CRM Deal-booking_id",
-					"CRM Deal-property",
-					"CRM Deal-column_break_hosp_1",
-					"CRM Deal-check_in",
-					"CRM Deal-check_out",
-					"CRM Deal-room_type",
-					"CRM Deal-guests_count",
-					"CRM Deal-tax_id",
 				],
 			]
 		],

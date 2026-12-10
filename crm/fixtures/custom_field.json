@@ -1,6 +1,7 @@
 [
   {
     "doctype": "Custom Field",
+    "name": "Contact-tax_id",
     "dt": "Contact",
     "fieldname": "tax_id",
     "label": "CPF / Tax ID",
@@ -9,98 +10,5 @@
     "in_standard_filter": 1,
     "in_list_view": 1,
     "description": "Documento CPF / Pasaporte del Huésped para UnitHOS OS"
-  },
-  {
-    "doctype": "Custom Field",
-    "dt": "CRM Deal",
-    "fieldname": "hospitality_tab",
-    "label": "Reserva PMS",
-    "fieldtype": "Tab Break",
-    "insert_after": "lost_notes"
-  },
-  {
-    "doctype": "Custom Field",
-    "dt": "CRM Deal",
-    "fieldname": "hotel_reservation",
-    "label": "Reserva Kamra / PMS",
-    "fieldtype": "Link",
-    "options": "Reservation",
-    "insert_after": "hospitality_tab",
-    "in_standard_filter": 1,
-    "description": "Vínculo directo a la reserva en Kamra PMS"
-  },
-  {
-    "doctype": "Custom Field",
-    "dt": "CRM Deal",
-    "fieldname": "booking_id",
-    "label": "Booking ID (Beds24/OTA)",
-    "fieldtype": "Data",
-    "insert_after": "hotel_reservation",
-    "in_standard_filter": 1,
-    "in_list_view": 1,
-    "description": "ID numérico de reserva de Beds24 o canal OTA"
-  },
-  {
-    "doctype": "Custom Field",
-    "dt": "CRM Deal",
-    "fieldname": "property",
-    "label": "Propiedad / Posada",
-    "fieldtype": "Data",
-    "insert_after": "booking_id",
-    "in_standard_filter": 1
-  },
-  {
-    "doctype": "Custom Field",
-    "dt": "CRM Deal",
-    "fieldname": "column_break_hosp_1",
-    "fieldtype": "Column Break",
-    "insert_after": "property"
-  },
-  {
-    "doctype": "Custom Field",
-    "dt": "CRM Deal",
-    "fieldname": "check_in",
-    "label": "Check-in",
-    "fieldtype": "Date",
-    "fetch_from": "hotel_reservation.check_in",
-    "insert_after": "column_break_hosp_1",
-    "in_standard_filter": 1
-  },
-  {
-    "doctype": "Custom Field",
-    "dt": "CRM Deal",
-    "fieldname": "check_out",
-    "label": "Check-out",
-    "fieldtype": "Date",
-    "fetch_from": "hotel_reservation.check_out",
-    "insert_after": "check_in",
-    "in_standard_filter": 1
-  },
-  {
-    "doctype": "Custom Field",
-    "dt": "CRM Deal",
-    "fieldname": "room_type",
-    "label": "Habitación / Categoría",
-    "fieldtype": "Data",
-    "fetch_from": "hotel_reservation.room_type",
-    "insert_after": "check_out"
-  },
-  {
-    "doctype": "Custom Field",
-    "dt": "CRM Deal",
-    "fieldname": "guests_count",
-    "label": "Cantidad de Huéspedes",
-    "fieldtype": "Int",
-    "fetch_from": "hotel_reservation.guest_count",
-    "insert_after": "room_type"
-  },
-  {
-    "doctype": "Custom Field",
-    "dt": "CRM Deal",
-    "fieldname": "tax_id",
-    "label": "CPF / Documento Huésped",
-    "fieldtype": "Data",
-    "insert_after": "guests_count",
-    "in_standard_filter": 1
   }
 ]
