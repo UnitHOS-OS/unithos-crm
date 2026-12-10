@@ -523,6 +523,7 @@ fixtures = [
 				"name",
 				"in",
 				[
+					"Nova Consulta",
 					"Aguardando Pagamento",
 					"Reserva Confirmada",
 					"Check-in",

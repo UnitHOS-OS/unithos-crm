@@ -1,12 +1,21 @@
 [
   {
     "doctype": "CRM Deal Status",
+    "name": "Nova Consulta",
+    "deal_status": "Nova Consulta",
+    "type": "Open",
+    "color": "blue",
+    "probability": 10,
+    "position": 1
+  },
+  {
+    "doctype": "CRM Deal Status",
     "name": "Aguardando Pagamento",
     "deal_status": "Aguardando Pagamento",
     "type": "Ongoing",
     "color": "yellow",
-    "probability": 25,
-    "position": 10
+    "probability": 50,
+    "position": 2
   },
   {
     "doctype": "CRM Deal Status",
@@ -15,7 +24,7 @@
     "type": "Won",
     "color": "green",
     "probability": 100,
-    "position": 11
+    "position": 3
   },
   {
     "doctype": "CRM Deal Status",
@@ -24,7 +33,7 @@
     "type": "Ongoing",
     "color": "cyan",
     "probability": 100,
-    "position": 12
+    "position": 4
   },
   {
     "doctype": "CRM Deal Status",
@@ -33,7 +42,7 @@
     "type": "Won",
     "color": "gray",
     "probability": 100,
-    "position": 13
+    "position": 5
   },
   {
     "doctype": "CRM Deal Status",
@@ -42,6 +51,6 @@
     "type": "Lost",
     "color": "red",
     "probability": 0,
-    "position": 14
+    "position": 6
   }
 ]

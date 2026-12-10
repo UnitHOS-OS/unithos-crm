@@ -100,6 +100,7 @@ def sync_reservation_deal(
         l_name = last_name or (" ".join(guest_name.split()[1:]) if guest_name and len(guest_name.split()) > 1 else "")
         deal.first_name = f_name
         deal.last_name = l_name
+        deal.lead_name = f"{f_name} {l_name}".strip()
         deal.email = email
         deal.mobile_no = phone
 

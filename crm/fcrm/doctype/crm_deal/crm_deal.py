@@ -249,9 +249,13 @@ class CRMDeal(Document):
 
 	def update_closed_date(self):
 		"""
-		Update the closed date based on the "Won" status.
+		Update the closed date based on the "Won" status type.
 		"""
-		if self.status == "Won" and not self.closed_date:
+		if (
+			self.status
+			and not self.closed_date
+			and frappe.get_cached_value("CRM Deal Status", self.status, "type") == "Won"
+		):
 			self.closed_date = frappe.utils.nowdate()
 
 	def update_default_probability(self):
@@ -305,42 +309,54 @@ class CRMDeal(Document):
 	def default_list_data():
 		columns = [
 			{
-				"label": "Organization",
-				"type": "Link",
-				"key": "organization",
-				"options": "CRM Organization",
-				"width": "11rem",
-			},
-			{
-				"label": "Annual Revenue",
-				"type": "Currency",
-				"key": "annual_revenue",
-				"align": "right",
-				"width": "9rem",
+				"label": "Lead Name",
+				"type": "Data",
+				"key": "lead_name",
+				"width": "12rem",
 			},
 			{
 				"label": "Status",
 				"type": "Link",
 				"options": "CRM Deal Status",
 				"key": "status",
+				"width": "11rem",
+			},
+			{
+				"label": "Check-in",
+				"type": "Date",
+				"key": "check_in",
+				"width": "8rem",
+			},
+			{
+				"label": "Check-out",
+				"type": "Date",
+				"key": "check_out",
+				"width": "8rem",
+			},
+			{
+				"label": "Habitación / Categoría",
+				"type": "Data",
+				"key": "room_type",
 				"width": "10rem",
 			},
 			{
-				"label": "Email",
-				"type": "Data",
-				"key": "email",
-				"width": "12rem",
+				"label": "Deal Value",
+				"type": "Currency",
+				"key": "deal_value",
+				"align": "right",
+				"width": "9rem",
+			},
+			{
+				"label": "Reserva Kamra / PMS",
+				"type": "Link",
+				"options": "Reservation",
+				"key": "hotel_reservation",
+				"width": "10rem",
 			},
 			{
 				"label": "Mobile No.",
 				"type": "Data",
 				"key": "mobile_no",
-				"width": "11rem",
-			},
-			{
-				"label": "Assigned To",
-				"type": "Text",
-				"key": "_assign",
 				"width": "10rem",
 			},
 			{
@@ -352,9 +368,21 @@ class CRMDeal(Document):
 		]
 		rows = [
 			"name",
+			"lead_name",
+			"first_name",
+			"last_name",
 			"organization",
+			"deal_value",
 			"annual_revenue",
 			"status",
+			"check_in",
+			"check_out",
+			"room_type",
+			"guests_count",
+			"booking_id",
+			"hotel_reservation",
+			"property",
+			"tax_id",
 			"email",
 			"currency",
 			"mobile_no",
@@ -372,8 +400,8 @@ class CRMDeal(Document):
 	def default_kanban_settings():
 		return {
 			"column_field": "status",
-			"title_field": "organization",
-			"kanban_fields": '["annual_revenue", "email", "mobile_no", "_assign", "modified"]',
+			"title_field": "lead_name",
+			"kanban_fields": '["check_in", "check_out", "room_type", "deal_value", "booking_id", "mobile_no"]',
 		}
 
 

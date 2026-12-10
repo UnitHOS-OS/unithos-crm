@@ -1747,7 +1747,7 @@ msgstr ""
 #: frontend/src/components/Layouts/AppSidebar.vue:582
 #: frontend/src/components/Modals/ConvertToDealModal.vue:51
 msgid "Contact"
-msgstr "Contacto"
+msgstr "Huésped"
 
 #: frontend/src/pages/Deal.vue:682 frontend/src/pages/MobileDeal.vue:551
 msgid "Contact Added"
@@ -1802,7 +1802,7 @@ msgstr ""
 #: frontend/src/pages/Contact.vue:244 frontend/src/pages/MobileContact.vue:226
 #: frontend/src/pages/MobileOrganization.vue:349
 msgid "Contacts"
-msgstr "Contactos"
+msgstr "Huéspedes"
 
 #. Label of the content (Text Editor) field in DocType 'FCRM Note'
 #: crm/fcrm/doctype/fcrm_note/fcrm_note.json
@@ -2115,7 +2115,7 @@ msgstr "Día"
 #: frontend/src/components/Telephony/ExotelCallUI.vue:200
 #: frontend/src/pages/Tasks.vue:132
 msgid "Deal"
-msgstr ""
+msgstr "Reserva / Negocio"
 
 #. Label of the deal_owner (Link) field in DocType 'CRM Deal'
 #: crm/fcrm/doctype/crm_deal/crm_deal.json frontend/src/pages/Contact.vue:541
@@ -2139,7 +2139,7 @@ msgstr ""
 #. Label of the deal_value (Currency) field in DocType 'CRM Deal'
 #: crm/fcrm/doctype/crm_deal/crm_deal.json
 msgid "Deal Value"
-msgstr ""
+msgstr "Valor de Reserva"
 
 #: crm/api/dashboard.py:1023
 msgid "Deal generation channel analysis"
@@ -2159,7 +2159,7 @@ msgstr ""
 #: frontend/src/pages/MobileDeal.vue:391
 #: frontend/src/pages/MobileOrganization.vue:343
 msgid "Deals"
-msgstr ""
+msgstr "Reservas / Negocios"
 
 #: frontend/src/components/Dashboard/AddChartModal.vue:93
 msgid "Deals by Ongoing & Won Stage"
@@ -4413,7 +4413,7 @@ msgstr "Detalle de Iniciativas"
 #. Label of the lead_name (Data) field in DocType 'CRM Deal'
 #: crm/fcrm/doctype/crm_deal/crm_deal.json
 msgid "Lead Name"
-msgstr "Nombre de la iniciativa"
+msgstr "Huésped"
 
 #. Label of the lead_owner (Link) field in DocType 'CRM Lead'
 #: crm/fcrm/doctype/crm_lead/crm_lead.json
@@ -4477,7 +4477,7 @@ msgstr ""
 #: frontend/src/pages/InvalidPage.vue:9 frontend/src/pages/Lead.vue:369
 #: frontend/src/pages/MobileLead.vue:239
 msgid "Leads"
-msgstr "Clientes potenciales"
+msgstr "Leads"
 
 #: frontend/src/components/Dashboard/AddChartModal.vue:102
 msgid "Leads by Source"
@@ -5587,13 +5587,13 @@ msgstr ""
 #: frontend/src/pages/Organization.vue:487
 #: frontend/src/pages/Organization.vue:541
 msgid "Organization"
-msgstr "Organización"
+msgstr "Agencia / Empresa"
 
 #. Label of the organization_details_section (Section Break) field in DocType
 #. 'CRM Deal'
 #: crm/fcrm/doctype/crm_deal/crm_deal.json
 msgid "Organization Details"
-msgstr ""
+msgstr "Agencia / Empresa"
 
 #. Label of the organization_logo (Attach Image) field in DocType 'CRM
 #. Organization'
@@ -5618,7 +5618,7 @@ msgstr ""
 #: frontend/src/pages/MobileOrganization.vue:219
 #: frontend/src/pages/Organization.vue:257
 msgid "Organizations"
-msgstr ""
+msgstr "Agencias / Empresas"
 
 #: frontend/src/pages/PersonaForm.vue:124
 msgid "Organize my contacts"
@@ -8926,3 +8926,18 @@ msgstr ""
 msgid "⚠️ No row found for idx: {0} in parent field: {1}"
 msgstr ""
 
+
+msgid "Reserva PMS"
+msgstr "Reserva PMS"
+
+msgid "UnitHOS CRM"
+msgstr "UnitHOS CRM"
+
+msgid "UnitHOS PMS"
+msgstr "UnitHOS PMS"
+
+msgid "You do not have permission to access UnitHOS CRM"
+msgstr "No tienes permiso para acceder a UnitHOS CRM"
+
+msgid "You do not have enough permissions to access UnitHOS CRM. Please contact your administrator if you believe this is an error."
+msgstr "No tienes permisos suficientes para acceder a UnitHOS CRM. Contacta al administrador si crees que es un error."
