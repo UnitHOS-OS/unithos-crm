@@ -6,15 +6,12 @@ import {
   isMobileView,
 } from '@/composables/settings'
 import { showAboutModal } from '@/composables/modals'
-import { confirmLoginToFrappeCloud } from '@/composables/frappecloud'
-import { useCloudSettings } from '@/composables/cloudSettings'
-import CreditCardIcon from '~icons/lucide/credit-card'
 import { spriteIcon } from '@/utils/spriteIcon'
 import { sanitizeHTML } from '@/utils'
 import { createResource } from 'frappe-ui'
 import { computed, h, markRaw } from 'vue'
 
-const DOCS_URL = 'https://docs.frappe.io/crm'
+const DOCS_URL = 'https://unithos.com.br'
 
 /**
  * The menu under the app logo, built from FCRM Settings' `dropdown_items` rows.
@@ -22,8 +19,6 @@ const DOCS_URL = 'https://docs.frappe.io/crm'
  * build the same menu from saved and unsaved rows.
  */
 export function useAppMenu(getItems) {
-  const { available: canManageBilling, open: openBilling } = useCloudSettings()
-
   const apps = createResource({
     url: 'frappe.apps.get_apps',
     cache: 'apps',
@@ -88,20 +83,7 @@ export function useAppMenu(getItems) {
           condition: () => !isMobileView.value,
         }
       case 'login_to_fc':
-        if (canManageBilling) {
-          return {
-            icon: markRaw(CreditCardIcon),
-            label: __('Manage Billing'),
-            onClick: () => openBilling(),
-            condition: () => !isMobileView.value,
-          }
-        }
-        return {
-          icon,
-          label,
-          onClick: () => confirmLoginToFrappeCloud(),
-          condition: () => !isMobileView.value && window.is_fc_site,
-        }
+        return null
       case 'help':
         return links.length ? { icon, label, submenu: links } : null
       case 'documentation':
@@ -176,10 +158,19 @@ function deskApp() {
 function crmSiblingApps(data) {
   return data
     .filter((app) => app.name !== 'crm')
-    .map((app) => ({
-      name: app.name,
-      logo: app.logo,
-      title: __(app.title),
-      route: app.route,
-    }))
+    .map((app) =>
+      app.name === 'kamra'
+        ? {
+            name: app.name,
+            logo: '/assets/crm/images/logo.svg',
+            title: __('UnitHOS PMS'),
+            route: '/kamra',
+          }
+        : {
+            name: app.name,
+            logo: app.logo,
+            title: __(app.title),
+            route: app.route,
+          },
+    )
 }

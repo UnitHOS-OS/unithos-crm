@@ -39,3 +39,20 @@
 .mention[data-id] {
   cursor: default;
 }
+
+/* UnitHOS OS brand theme tokens (aligned with UnitHOS PMS) */
+:root {
+  --unithos-brand-600: #1ea6da;
+  --unithos-brand-700: #0284c7;
+  --unithos-brand-50: #f0f9ff;
+}
+
+:root[data-theme='dark'],
+.dark {
+  --surface-white: #0d1522;
+  --surface-gray-1: #0a0f19;
+  --surface-gray-2: #121c2d;
+  --surface-gray-3: #162235;
+  --outline-gray-1: #162235;
+  --outline-gray-2: #1e293b;
+}

@@ -16,9 +16,9 @@ const _settings = createDocumentResource({
 
 export function getSettings() {
   function setupBrand() {
-    brand.name = settings.value?.brand_name
-    brand.logo = settings.value?.brand_logo
-    brand.favicon = settings.value?.favicon
+    brand.name = settings.value?.brand_name || 'UnitHOS CRM'
+    brand.logo = settings.value?.brand_logo || '/assets/crm/images/logo.svg'
+    brand.favicon = settings.value?.favicon || '/assets/crm/images/logo.png'
   }
 
   return {

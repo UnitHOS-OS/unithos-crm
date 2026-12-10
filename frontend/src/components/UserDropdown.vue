@@ -21,7 +21,7 @@
           "
         >
           <div class="text-base-medium leading-none text-ink-gray-9 truncate">
-            {{ __(brand.name || 'CRM') }}
+            {{ __(brand.name || 'UnitHOS CRM') }}
           </div>
         </div>
         <div

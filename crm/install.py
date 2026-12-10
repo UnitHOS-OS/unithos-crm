@@ -569,17 +569,21 @@ def add_default_quick_filters():
 
 def add_standard_dropdown_items():
 	crm_settings = frappe.get_single("FCRM Settings")
+	changed = False
+
+	if not crm_settings.brand_name:
+		crm_settings.brand_name = "UnitHOS CRM"
+		changed = True
 
 	# don't add dropdown items if they're already present
-	if crm_settings.dropdown_items:
-		return
+	if not crm_settings.dropdown_items:
+		crm_settings.dropdown_items = []
+		for item in frappe.get_hooks("standard_dropdown_items"):
+			crm_settings.append("dropdown_items", item)
+		changed = True
 
-	crm_settings.dropdown_items = []
-
-	for item in frappe.get_hooks("standard_dropdown_items"):
-		crm_settings.append("dropdown_items", item)
-
-	crm_settings.save()
+	if changed:
+		crm_settings.save()
 
 
 def add_user_email_subject_fields():

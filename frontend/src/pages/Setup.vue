@@ -9,7 +9,7 @@
       <div class="flex items-center gap-2">
         <CRMLogo class="size-6 shrink-0" aria-hidden="true" />
         <span class="text-base font-medium text-ink-gray-9">{{
-          __('Frappe CRM')
+          __('UnitHOS CRM')
         }}</span>
       </div>
     </template>
@@ -35,7 +35,7 @@
         v-if="step.name !== 'connect_email'"
         app-name="crm"
         class="mx-auto w-full max-w-md"
-        :label="__('Help improve Frappe CRM by sharing anonymous usage data')"
+        :label="__('Help improve UnitHOS CRM by sharing anonymous usage data')"
         :error-message="__('Could not save your choice. Please try again.')"
       />
     </template>
@@ -153,7 +153,7 @@ async function markSetupDone() {
   }
 }
 
-usePageMeta(() => ({ title: __('Set up Frappe CRM') }))
+usePageMeta(() => ({ title: __('Set up UnitHOS CRM') }))
 </script>
 
 <style scoped>

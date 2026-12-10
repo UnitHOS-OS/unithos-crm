@@ -29,7 +29,6 @@ export function useSidebarNotices() {
     [
       cloudTrial.value,
       siteTrial.value,
-      window.is_demo_site && signupNotice(capture),
       isManager() && isDemoDataCreated.value && sampleDataNotice(clearDemoData),
     ]
       .filter(Boolean)
@@ -106,23 +105,6 @@ function useSiteTrialNotice(capture) {
 function daysUntil(date) {
   if (!date) return 0
   return Math.ceil((new Date(date).getTime() - Date.now()) / 86400000)
-}
-
-function signupNotice(capture) {
-  return {
-    key: 'signup',
-    theme: 'gray',
-    title: __('Loved the demo?'),
-    description: __('Try Frappe CRM for free with a 14-day trial.'),
-    dismissible: false,
-    action: {
-      label: __('Sign up now'),
-      onClick: () => {
-        window.open('https://frappecloud.com/crm/signup', '_blank')
-        capture('signup_from_demo_site')
-      },
-    },
-  }
 }
 
 function sampleDataNotice(clearDemoData) {

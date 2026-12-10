@@ -149,6 +149,15 @@
         <div class="mt-auto flex flex-col gap-2 pt-2">
           <SidebarNoticeStack v-if="!mobile" :isCollapsed="isCollapsed" />
           <SidebarItem
+            v-if="showPmsLink"
+            :label="__('UnitHOS PMS')"
+            @click="openPms"
+          >
+            <template #prefix>
+              <LucideBuilding2 class="size-4 text-ink-gray-7" />
+            </template>
+          </SidebarItem>
+          <SidebarItem
             v-if="canSendFeedback"
             :label="__('Feedback')"
             @click="openFeedback"
@@ -190,6 +199,7 @@ import NotificationsIcon from '@/components/Icons/NotificationsIcon.vue'
 import Notifications from '@/components/Notifications.vue'
 import LucideSearch from '~icons/lucide/search'
 import LucideMessageSquare from '~icons/lucide/message-square'
+import LucideBuilding2 from '~icons/lucide/building-2'
 import FlowIcon from '@/components/Icons/FlowIcon.vue'
 import { hasFlowLauncher } from '@/utils/flowLauncher'
 import { openCommandPalette } from '@/composables/useCommandPalette'
@@ -232,6 +242,10 @@ const isSidebarCollapsed = useStorage('isSidebarCollapsed', false)
 const isCollapsed = computed(() => isSidebarCollapsed.value && !props.mobile)
 const canSendFeedback = useCanSendTrialFeedback()
 const openFeedback = () => (showTrialFeedbackModal.value = true)
+const showPmsLink = Boolean(window.is_kamra_installed)
+const openPms = () => {
+  window.location.href = '/kamra'
+}
 
 const links = getNavigationItems({ mobile: props.mobile })
 const showFlow = hasFlowLauncher()

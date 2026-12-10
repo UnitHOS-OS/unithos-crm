@@ -6,7 +6,7 @@
           <BrandLogo :model-value="brand" class="size-8 shrink-0" />
           <div class="flex min-w-0 flex-1 flex-col">
             <span class="truncate text-base font-medium text-ink-gray-9">
-              {{ brand.name || __('CRM') }}
+              {{ brand.name || __('UnitHOS CRM') }}
             </span>
             <span class="mt-1 truncate text-sm text-ink-gray-7">
               {{ user.full_name }}

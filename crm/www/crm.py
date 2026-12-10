@@ -17,7 +17,7 @@ def get_context():
 	from crm.api import check_app_permission
 
 	if not check_app_permission():
-		frappe.throw(_("You do not have permission to access Frappe CRM"), frappe.PermissionError)
+		frappe.throw(_("You do not have permission to access UnitHOS CRM"), frappe.PermissionError)
 
 	redirect_to_set_password()
 	if will_see_guided_setup():
@@ -105,6 +105,7 @@ def get_boot():
 			},
 			"state_options": get_state_options(),
 			"is_insights_installed": is_insights_installed(),
+			"is_kamra_installed": is_kamra_installed(),
 		}
 	)
 
@@ -146,6 +147,14 @@ def is_insights_installed() -> bool:
 	"""Runs inside ``get_boot``, so it must never raise; see ``get_state_options``."""
 	try:
 		return "insights" in get_installed_apps()
+	except Exception:
+		return False
+
+
+def is_kamra_installed() -> bool:
+	"""Runs inside ``get_boot``, so it must never raise; see ``get_state_options``."""
+	try:
+		return "kamra" in get_installed_apps()
 	except Exception:
 		return False
 

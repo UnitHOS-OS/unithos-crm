@@ -1,13 +1,13 @@
 import frappe
 
 app_name = "crm"
-app_title = "Frappe CRM"
-app_publisher = "Frappe Technologies Pvt. Ltd."
-app_description = "Kick-ass Open Source CRM"
-app_email = "shariq@frappe.io"
+app_title = "UnitHOS CRM"
+app_publisher = "UnitHOS OS"
+app_description = "UnitHOS CRM — Hospitality & Sales CRM"
+app_email = "contato@unithos.com.br"
 app_license = "AGPLv3"
 app_icon_url = "/assets/crm/images/logo.svg"
-app_icon_title = "CRM"
+app_icon_title = "UnitHOS CRM"
 app_icon_route = "/crm"
 
 # Apps
@@ -18,7 +18,7 @@ add_to_apps_screen = [
 	{
 		"name": "crm",
 		"logo": "/assets/crm/images/logo.svg",
-		"title": "CRM",
+		"title": "UnitHOS CRM",
 		"route": "/crm",
 		"has_permission": "crm.api.check_app_permission",
 	}
@@ -468,13 +468,6 @@ standard_dropdown_items = [
 		"is_standard": 1,
 	},
 	{
-		"name1": "login_to_fc",
-		"label": "Login to Frappe Cloud",
-		"type": "Route",
-		"route": "#",
-		"is_standard": 1,
-	},
-	{
 		"name1": "help",
 		"label": "Help",
 		"type": "Route",
@@ -487,7 +480,7 @@ standard_dropdown_items = [
 		"label": "Documentation",
 		"type": "Route",
 		"icon": "book-open",
-		"route": "https://docs.frappe.io/crm",
+		"route": "https://unithos.com.br",
 		"open_in_new_window": 1,
 		"parent_submenu": "help",
 		"is_standard": 1,

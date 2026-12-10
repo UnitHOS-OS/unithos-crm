@@ -8,7 +8,7 @@
       >
         <BrandLogo v-model="brand" class="h-6 max-w-12 shrink-0" />
         <span class="truncate text-base-medium text-ink-gray-9">
-          {{ __(brand.name || 'CRM') }}
+          {{ __(brand.name || 'UnitHOS CRM') }}
         </span>
       </div>
       <div
