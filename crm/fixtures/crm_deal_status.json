@@ -1,8 +1,8 @@
 [
   {
     "doctype": "CRM Deal Status",
-    "name": "Nova Consulta",
-    "deal_status": "Nova Consulta",
+    "name": "Lead",
+    "deal_status": "Lead",
     "type": "Open",
     "color": "blue",
     "probability": 10,
@@ -10,30 +10,39 @@
   },
   {
     "doctype": "CRM Deal Status",
-    "name": "Aguardando Pagamento",
-    "deal_status": "Aguardando Pagamento",
+    "name": "Em Andamento",
+    "deal_status": "Em Andamento",
+    "type": "Ongoing",
+    "color": "cyan",
+    "probability": 30,
+    "position": 2
+  },
+  {
+    "doctype": "CRM Deal Status",
+    "name": "Aguardando Comprovante",
+    "deal_status": "Aguardando Comprovante",
     "type": "Ongoing",
     "color": "yellow",
-    "probability": 50,
-    "position": 2
+    "probability": 60,
+    "position": 3
   },
   {
     "doctype": "CRM Deal Status",
     "name": "Reserva Confirmada",
     "deal_status": "Reserva Confirmada",
-    "type": "Won",
-    "color": "green",
-    "probability": 100,
-    "position": 3
+    "type": "Ongoing",
+    "color": "purple",
+    "probability": 90,
+    "position": 4
   },
   {
     "doctype": "CRM Deal Status",
     "name": "Check-in",
     "deal_status": "Check-in",
-    "type": "Ongoing",
-    "color": "cyan",
+    "type": "Won",
+    "color": "green",
     "probability": 100,
-    "position": 4
+    "position": 5
   },
   {
     "doctype": "CRM Deal Status",
@@ -42,7 +51,25 @@
     "type": "Won",
     "color": "gray",
     "probability": 100,
-    "position": 5
+    "position": 6
+  },
+  {
+    "doctype": "CRM Deal Status",
+    "name": "Feedback Positivo",
+    "deal_status": "Feedback Positivo",
+    "type": "Won",
+    "color": "green",
+    "probability": 100,
+    "position": 7
+  },
+  {
+    "doctype": "CRM Deal Status",
+    "name": "Reclamação Pós-Estadia",
+    "deal_status": "Reclamação Pós-Estadia",
+    "type": "Won",
+    "color": "orange",
+    "probability": 100,
+    "position": 8
   },
   {
     "doctype": "CRM Deal Status",
@@ -51,6 +78,6 @@
     "type": "Lost",
     "color": "red",
     "probability": 0,
-    "position": 6
+    "position": 9
   }
 ]

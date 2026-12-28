@@ -97,41 +97,59 @@ def add_default_lead_statuses():
 
 def add_default_deal_statuses():
 	statuses = {
-		"Nova Consulta": {
+		"Lead": {
 			"color": "blue",
 			"type": "Open",
 			"probability": 10,
 			"position": 1,
 		},
-		"Aguardando Pagamento": {
-			"color": "yellow",
+		"Em Andamento": {
+			"color": "cyan",
 			"type": "Ongoing",
-			"probability": 50,
+			"probability": 30,
 			"position": 2,
 		},
+		"Aguardando Comprovante": {
+			"color": "yellow",
+			"type": "Ongoing",
+			"probability": 60,
+			"position": 3,
+		},
 		"Reserva Confirmada": {
+			"color": "purple",
+			"type": "Ongoing",
+			"probability": 90,
+			"position": 4,
+		},
+		"Check-in": {
 			"color": "green",
 			"type": "Won",
 			"probability": 100,
-			"position": 3,
-		},
-		"Check-in": {
-			"color": "cyan",
-			"type": "Ongoing",
-			"probability": 100,
-			"position": 4,
+			"position": 5,
 		},
 		"Check-out": {
 			"color": "gray",
 			"type": "Won",
 			"probability": 100,
-			"position": 5,
+			"position": 6,
+		},
+		"Feedback Positivo": {
+			"color": "green",
+			"type": "Won",
+			"probability": 100,
+			"position": 7,
+		},
+		"Reclamação Pós-Estadia": {
+			"color": "orange",
+			"type": "Won",
+			"probability": 100,
+			"position": 8,
 		},
 		"Cancelada": {
 			"color": "red",
 			"type": "Lost",
 			"probability": 0,
-			"position": 6,
+			"position": 9,
 		},
 	}
 

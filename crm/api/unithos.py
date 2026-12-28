@@ -17,7 +17,7 @@ def sync_reservation_deal(
     room_type: str = None,
     guests_count: int = 1,
     total_amount: float = 0.0,
-    status: str = "Aguardando Pagamento",
+    status: str = "Aguardando Comprovante",
     property: str = None,
     notes: str = None,
 ):
