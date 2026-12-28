@@ -201,7 +201,13 @@ def find_or_create_guest(
 
 
 @frappe.whitelist()
-def update_deal_stage(deal_id: str, status: str, notes: str = None):
+def update_deal_stage(
+    deal_id: str,
+    status: str,
+    notes: str = None,
+    lost_reason: str = None,
+    lost_notes: str = None,
+):
     """
     Updates the stage of a CRM Deal.
     """
@@ -211,6 +217,10 @@ def update_deal_stage(deal_id: str, status: str, notes: str = None):
     deal = frappe.get_doc("CRM Deal", deal_id)
     old_status = deal.status
     deal.status = status
+    if lost_reason:
+        deal.lost_reason = lost_reason
+    if lost_notes:
+        deal.lost_notes = lost_notes
     deal.save(ignore_permissions=True)
 
     if notes:
