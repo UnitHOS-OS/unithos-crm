@@ -587,14 +587,14 @@
    "fieldtype": "Column Break"
   },
   {
-   "fetch_from": "hotel_reservation.check_in",
+   "fetch_from": "hotel_reservation.check_in_date",
    "fieldname": "check_in",
    "fieldtype": "Date",
    "in_standard_filter": 1,
    "label": "Check-in"
   },
   {
-   "fetch_from": "hotel_reservation.check_out",
+   "fetch_from": "hotel_reservation.check_out_date",
    "fieldname": "check_out",
    "fieldtype": "Date",
    "in_standard_filter": 1,
@@ -607,7 +607,6 @@
    "label": "Habitación / Categoría"
   },
   {
-   "fetch_from": "hotel_reservation.guest_count",
    "fieldname": "guests_count",
    "fieldtype": "Int",
    "label": "Cantidad de Huéspedes"
@@ -622,7 +621,7 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-11-17 12:00:00.000000",
+ "modified": "2026-12-28 18:45:00.000000",
  "modified_by": "Administrator",
  "module": "FCRM",
  "name": "CRM Deal",

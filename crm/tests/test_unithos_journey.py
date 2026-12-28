@@ -430,6 +430,24 @@ class TestUnithosJourney(unittest.TestCase):
             "CRM Deal Status", "Nova Consulta", ignore_permissions=True, force=True
         )
 
+    def test_crm_deal_json_fetch_from_matches_kamra_reservation_schema(self):
+        import json
+
+        deal_json = (
+            pathlib.Path(__file__).resolve().parents[1]
+            / "fcrm"
+            / "doctype"
+            / "crm_deal"
+            / "crm_deal.json"
+        )
+        data = json.loads(deal_json.read_text(encoding="utf-8"))
+        fields = {f["fieldname"]: f for f in data["fields"]}
+
+        self.assertEqual(fields["check_in"].get("fetch_from"), "hotel_reservation.check_in_date")
+        self.assertEqual(fields["check_out"].get("fetch_from"), "hotel_reservation.check_out_date")
+        self.assertEqual(fields["room_type"].get("fetch_from"), "hotel_reservation.room_type")
+        self.assertIsNone(fields["guests_count"].get("fetch_from"))
+
 
 if __name__ == "__main__":
     unittest.main()
