@@ -295,6 +295,11 @@ doc_events = {
 			"crm.api.unithos.on_deal_stage_change",
 		],
 	},
+	"Reservation": {
+		"on_update": [
+			"crm.api.unithos.on_reservation_status_change",
+		],
+	},
 	"CRM Lead": {
 		"on_update": ["crm.automation.events.on_lead_update"],
 	},
@@ -447,6 +452,7 @@ after_migrate = [
 	"crm.install.add_web_form_custom_fields",
 	"crm.domain_enrichment.install.seed_default_rules_and_mappings",
 	"crm.install.add_assignment_index",
+	"crm.install.sync_unithos_deal_statuses",
 ]
 
 sqlite_search = ["crm.search_sqlite.CRMSearch"]

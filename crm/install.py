@@ -95,75 +95,119 @@ def add_default_lead_statuses():
 		doc.insert()
 
 
-def add_default_deal_statuses():
-	statuses = {
-		"Lead": {
-			"color": "blue",
-			"type": "Open",
-			"probability": 10,
-			"position": 1,
-		},
-		"Em Andamento": {
-			"color": "cyan",
-			"type": "Ongoing",
-			"probability": 30,
-			"position": 2,
-		},
-		"Aguardando Comprovante": {
-			"color": "yellow",
-			"type": "Ongoing",
-			"probability": 60,
-			"position": 3,
-		},
-		"Reserva Confirmada": {
-			"color": "purple",
-			"type": "Ongoing",
-			"probability": 90,
-			"position": 4,
-		},
-		"Check-in": {
-			"color": "green",
-			"type": "Won",
-			"probability": 100,
-			"position": 5,
-		},
-		"Check-out": {
-			"color": "gray",
-			"type": "Won",
-			"probability": 100,
-			"position": 6,
-		},
-		"Feedback Positivo": {
-			"color": "green",
-			"type": "Won",
-			"probability": 100,
-			"position": 7,
-		},
-		"Reclamação Pós-Estadia": {
-			"color": "orange",
-			"type": "Won",
-			"probability": 100,
-			"position": 8,
-		},
-		"Cancelada": {
-			"color": "red",
-			"type": "Lost",
-			"probability": 0,
-			"position": 9,
-		},
-	}
+UNITHOS_DEAL_STATUSES = {
+	"Lead": {
+		"color": "blue",
+		"type": "Open",
+		"probability": 10,
+		"position": 1,
+	},
+	"Em Andamento": {
+		"color": "cyan",
+		"type": "Ongoing",
+		"probability": 30,
+		"position": 2,
+	},
+	"Aguardando Comprovante": {
+		"color": "yellow",
+		"type": "Ongoing",
+		"probability": 60,
+		"position": 3,
+	},
+	"Reserva Confirmada": {
+		"color": "purple",
+		"type": "Ongoing",
+		"probability": 90,
+		"position": 4,
+	},
+	"Check-in": {
+		"color": "green",
+		"type": "Won",
+		"probability": 100,
+		"position": 5,
+	},
+	"Check-out": {
+		"color": "gray",
+		"type": "Won",
+		"probability": 100,
+		"position": 6,
+	},
+	"Feedback Positivo": {
+		"color": "green",
+		"type": "Won",
+		"probability": 100,
+		"position": 7,
+	},
+	"Reclamação Pós-Estadia": {
+		"color": "orange",
+		"type": "Won",
+		"probability": 100,
+		"position": 8,
+	},
+	"Cancelada": {
+		"color": "red",
+		"type": "Lost",
+		"probability": 0,
+		"position": 9,
+	},
+}
 
-	for status in statuses:
+LEGACY_STATUS_MIGRATION = {
+	"Nova Consulta": "Lead",
+	"Aguardando Pagamento": "Aguardando Comprovante",
+	"Hospedado": "Check-in",
+	"Reclamo Post-Estadía": "Reclamação Pós-Estadia",
+}
+
+
+def sync_unithos_deal_statuses():
+	"""Idempotently align CRM Deal Status records to the 9 canonical UnitHOS PT-BR stages."""
+	for status, meta in UNITHOS_DEAL_STATUSES.items():
 		if frappe.db.exists("CRM Deal Status", status):
-			continue
+			doc = frappe.get_doc("CRM Deal Status", status)
+			changed = False
+			for field in ("color", "type", "probability", "position"):
+				if doc.get(field) != meta[field]:
+					doc.set(field, meta[field])
+					changed = True
+			if changed:
+				doc.save(ignore_permissions=True)
+		else:
+			doc = frappe.new_doc("CRM Deal Status")
+			doc.deal_status = status
+			doc.color = meta["color"]
+			doc.type = meta["type"]
+			doc.probability = meta["probability"]
+			doc.position = meta["position"]
+			doc.insert(ignore_permissions=True)
 
-		doc = frappe.new_doc("CRM Deal Status")
-		doc.deal_status = status
-		doc.color = statuses[status]["color"]
-		doc.type = statuses[status]["type"]
-		doc.probability = statuses[status]["probability"]
-		doc.position = statuses[status]["position"]
-		doc.insert()
+	for legacy_status, target_status in LEGACY_STATUS_MIGRATION.items():
+		if not frappe.db.exists("CRM Deal Status", legacy_status):
+			continue
+		if frappe.db.exists("DocType", "CRM Deal"):
+			legacy_deals = frappe.get_all(
+				"CRM Deal",
+				filters={"status": legacy_status},
+				pluck="name",
+			)
+			for deal_name in legacy_deals:
+				frappe.db.set_value("CRM Deal", deal_name, "status", target_status, update_modified=False)
+		remaining = (
+			frappe.db.count("CRM Deal", {"status": legacy_status})
+			if frappe.db.exists("DocType", "CRM Deal")
+			else 0
+		)
+		if not remaining:
+			try:
+				frappe.delete_doc("CRM Deal Status", legacy_status, ignore_permissions=True, force=True)
+			except Exception as exc:
+				frappe.logger("unithos_crm").warning(
+					f"Could not delete legacy CRM Deal Status '{legacy_status}': {exc}"
+				)
+
+
+def add_default_deal_statuses():
+	sync_unithos_deal_statuses()
 
 
 def add_default_communication_statuses():
