@@ -55,11 +55,179 @@ class TestUnithosJourney(unittest.TestCase):
     def test_phone_variants_brazil(self):
         v13 = self.unithos._phone_variants("+55 85 98765-4321")
         self.assertIn("5585987654321", v13)
+        self.assertIn("+5585987654321", v13)
+        self.assertIn("005585987654321", v13)
         self.assertIn("558587654321", v13)
         self.assertIn("+558587654321", v13)
 
         v12 = self.unithos._phone_variants("558587654321")
         self.assertIn("5585987654321", v12)
+
+    def test_phone_variants_international_tourists(self):
+        # Germany (+49 and European 0049 exit prefix -> symmetric match)
+        de_plus = self.unithos._phone_variants("+49 170 1234567")
+        de_00 = self.unithos._phone_variants("0049 170 1234567")
+        self.assertIn("491701234567", de_plus)
+        self.assertIn("+491701234567", de_plus)
+        self.assertIn("00491701234567", de_plus)
+        self.assertIn("491701234567", de_00)
+        self.assertIn("+491701234567", de_00)
+        self.assertIn("00491701234567", de_00)
+
+        # USA (+1)
+        us = self.unithos._phone_variants("+1 (305) 555-0199")
+        self.assertIn("13055550199", us)
+        self.assertIn("+13055550199", us)
+        self.assertIn("0013055550199", us)
+
+        # Argentina (+54 9 mobile toggle)
+        ar_with_9 = self.unithos._phone_variants("+54 9 11 5555-1234")
+        ar_no_9 = self.unithos._phone_variants("+54 11 5555-1234")
+        self.assertIn("541155551234", ar_with_9)
+        self.assertIn("+541155551234", ar_with_9)
+        self.assertIn("5491155551234", ar_no_9)
+        self.assertIn("+5491155551234", ar_no_9)
+
+        # Mexico (+52 1 legacy WhatsApp toggle)
+        mx_with_1 = self.unithos._phone_variants("+52 1 55 1234 5678")
+        mx_no_1 = self.unithos._phone_variants("+52 55 1234 5678")
+        self.assertIn("525512345678", mx_with_1)
+        self.assertIn("+525512345678", mx_with_1)
+        self.assertIn("5215512345678", mx_no_1)
+        self.assertIn("+5215512345678", mx_no_1)
+
+        # Edge cases: empty, whitespace, non-digits, short digits
+        self.assertEqual(self.unithos._phone_variants(""), [])
+        self.assertEqual(self.unithos._phone_variants(None), [])
+        self.assertEqual(self.unithos._phone_variants("   "), [])
+        self.assertEqual(self.unithos._phone_variants("abc"), ["abc"])
+        self.assertEqual(self.unithos._phone_variants("1234"), ["1234", "+1234"])
+
+    def test_sync_reservation_deal_promotes_international_german_tourist(self):
+        fake_deal = types.SimpleNamespace(
+            name="CRM-DEAL-2026-DE01",
+            status="Lead",
+            booking_id="",
+            hotel_reservation=None,
+            deal_value=0.0,
+            check_in=None,
+            check_out=None,
+            room_type=None,
+            guests_count=2,
+            property=None,
+            tax_id="C01X00T47",
+            first_name="Hans",
+            last_name="Müller",
+            lead_name="Hans Müller",
+            email="hans.mueller@berlin.de",
+            mobile_no="+49 170 1234567",
+            contacts=[],
+            flags=types.SimpleNamespace(),
+            append=lambda field, row: fake_deal.contacts.append(types.SimpleNamespace(**row)),
+            save=MagicMock(),
+            add_comment=MagicMock(),
+        )
+        self.frappe.db.exists = lambda dt, name=None: (
+            (dt == "DocType" and name == "CRM Contacts")
+            or (dt == "Reservation" and name == "RES-2026-DE01")
+        )
+        captured_filters = []
+
+        def fake_get_all(doctype, filters=None, **kwargs):
+            captured_filters.append((doctype, filters))
+            if doctype == "CRM Deal" and filters and "mobile_no" in filters:
+                op, vals = filters["mobile_no"]
+                if op == "in" and "+491701234567" in vals and "491701234567" in vals:
+                    return [
+                        {
+                            "name": "CRM-DEAL-2026-DE01",
+                            "status": "Lead",
+                            "booking_id": "",
+                            "hotel_reservation": "",
+                        }
+                    ]
+            return []
+
+        self.frappe.get_all = fake_get_all
+        self.frappe.get_doc = lambda dt, name: fake_deal
+
+        res = self.unithos.sync_reservation_deal(
+            booking_id="RES-2026-DE01",
+            hotel_reservation="RES-2026-DE01",
+            guest_name="Hans Müller",
+            email="hans.mueller@berlin.de",
+            phone="0049 170 1234567",
+            tax_id="C01X00T47",
+            total_amount=2400.0,
+            status="Aguardando Comprovante",
+            property="Pousada Teste",
+        )
+        self.assertTrue(res["success"])
+        self.assertTrue(res["promoted"])
+        self.assertEqual(res["deal_name"], "CRM-DEAL-2026-DE01")
+        self.assertEqual(fake_deal.tax_id, "C01X00T47")
+        self.assertEqual(fake_deal.status, "Aguardando Comprovante")
+        fake_deal.save.assert_called_once()
+
+    def test_sync_reservation_deal_promotes_us_tourist_by_passport(self):
+        fake_deal = types.SimpleNamespace(
+            name="CRM-DEAL-2026-US01",
+            status="Em Andamento",
+            booking_id="",
+            hotel_reservation=None,
+            deal_value=0.0,
+            check_in=None,
+            check_out=None,
+            room_type=None,
+            guests_count=1,
+            property=None,
+            tax_id="US987654321",
+            first_name="Emily",
+            last_name="Clark",
+            lead_name="Emily Clark",
+            email="emily.clark@miami.us",
+            mobile_no="+1 (305) 555-0199",
+            contacts=[],
+            flags=types.SimpleNamespace(),
+            append=lambda field, row: fake_deal.contacts.append(types.SimpleNamespace(**row)),
+            save=MagicMock(),
+            add_comment=MagicMock(),
+        )
+        self.frappe.db.exists = lambda dt, name=None: (
+            (dt == "DocType" and name == "CRM Contacts")
+            or (dt == "Reservation" and name == "RES-2026-US01")
+        )
+
+        def fake_get_all(doctype, filters=None, **kwargs):
+            if doctype == "CRM Deal" and filters and filters.get("tax_id") == "US987654321":
+                return [
+                    {
+                        "name": "CRM-DEAL-2026-US01",
+                        "status": "Em Andamento",
+                        "booking_id": "",
+                        "hotel_reservation": "",
+                    }
+                ]
+            return []
+
+        self.frappe.get_all = fake_get_all
+        self.frappe.get_doc = lambda dt, name: fake_deal
+
+        res = self.unithos.sync_reservation_deal(
+            booking_id="RES-2026-US01",
+            hotel_reservation="RES-2026-US01",
+            guest_name="Emily Clark",
+            email="emily.clark@miami.us",
+            phone="+1 305 555 0199",
+            tax_id="US987654321",
+            total_amount=1800.0,
+            status="Aguardando Comprovante",
+            property="Pousada Teste",
+        )
+        self.assertTrue(res["success"])
+        self.assertTrue(res["promoted"])
+        self.assertEqual(res["deal_name"], "CRM-DEAL-2026-US01")
+        self.assertEqual(fake_deal.tax_id, "US987654321")
 
     def test_sync_reservation_deal_promotes_active_lead_deal(self):
         fake_deal = types.SimpleNamespace(

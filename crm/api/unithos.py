@@ -12,7 +12,10 @@ _INVALID_TAX_IDS = {"PENDIENTE", "UNKNOWN", "N/A", "-", "NONE", "NULL", ""}
 
 
 def _phone_variants(phone: str = None) -> list[str]:
-    """Generate canonical phone variants including Brazil 8/9-digit mobile forms."""
+    """
+    Generate canonical international phone variants (E.164, digits-only, `00` prefix)
+    plus WhatsApp mobile variants for Brazil (+55), Argentina (+54), and Mexico (+52).
+    """
     if not phone:
         return []
     raw = str(phone).strip()
@@ -20,23 +23,61 @@ def _phone_variants(phone: str = None) -> list[str]:
         return []
 
     variants: list[str] = [raw]
+
+    def _add(cand: str) -> None:
+        if cand and cand not in variants:
+            variants.append(cand)
+
     digits = re.sub(r"[^0-9]", "", raw)
     if digits:
-        for cand in (digits, f"+{digits}"):
-            if cand not in variants:
-                variants.append(cand)
-        m13 = re.match(r"^55(\d{2})9(\d{8})$", digits)
-        if m13:
-            alt = f"55{m13.group(1)}{m13.group(2)}"
-            for cand in (alt, f"+{alt}"):
-                if cand not in variants:
-                    variants.append(cand)
-        m12 = re.match(r"^55(\d{2})(\d{8})$", digits)
-        if m12:
-            alt = f"55{m12.group(1)}9{m12.group(2)}"
-            for cand in (alt, f"+{alt}"):
-                if cand not in variants:
-                    variants.append(cand)
+        if digits.startswith("00") and len(digits) > 4:
+            canonical = digits[2:]
+            _add(digits)
+            _add(canonical)
+            _add(f"+{canonical}")
+        else:
+            canonical = digits
+            _add(digits)
+            _add(f"+{digits}")
+            if len(canonical) > 4:
+                _add(f"00{canonical}")
+
+        # Brazil (+55): 8/9-digit mobile toggle (55 + DD + [9] + 8 digits)
+        m_br13 = re.match(r"^55(\d{2})9(\d{8})$", canonical)
+        if m_br13:
+            alt = f"55{m_br13.group(1)}{m_br13.group(2)}"
+            _add(alt)
+            _add(f"+{alt}")
+        m_br12 = re.match(r"^55(\d{2})(\d{8})$", canonical)
+        if m_br12:
+            alt = f"55{m_br12.group(1)}9{m_br12.group(2)}"
+            _add(alt)
+            _add(f"+{alt}")
+
+        # Argentina (+54): WhatsApp mobile '9' toggle (54 + [9] + 10 digits)
+        m_ar13 = re.match(r"^549(\d{10})$", canonical)
+        if m_ar13:
+            alt = f"54{m_ar13.group(1)}"
+            _add(alt)
+            _add(f"+{alt}")
+        m_ar12 = re.match(r"^54(\d{10})$", canonical)
+        if m_ar12:
+            alt = f"549{m_ar12.group(1)}"
+            _add(alt)
+            _add(f"+{alt}")
+
+        # Mexico (+52): legacy WhatsApp mobile '1' toggle (52 + [1] + 10 digits)
+        m_mx13 = re.match(r"^521(\d{10})$", canonical)
+        if m_mx13:
+            alt = f"52{m_mx13.group(1)}"
+            _add(alt)
+            _add(f"+{alt}")
+        m_mx12 = re.match(r"^52(\d{10})$", canonical)
+        if m_mx12:
+            alt = f"521{m_mx12.group(1)}"
+            _add(alt)
+            _add(f"+{alt}")
+
     return variants
 
 
